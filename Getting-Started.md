@@ -9,13 +9,34 @@ After downloading GENOA, you need to install certain requirements to make it run
 ## 1.2 Installation with conda (Last tested 2023/10/15)
 * Build a new environment
 > `conda env list # check all current environment`
-> `conda create -n my_env python=3.8 # build a new conda environment named "my_env"
+
+> `conda create -n my_env python=3.8` # build a new conda environment named "my_env"
+
 > `conda activate my_env` # active "my_env"
 
 * Install packages required by GENOA
 > `conda install -c conda-forge openbabel` # python-openbabel
-> > please test its installation in python: from openbabel import pybel
->  
+> > please test its installation in python: `from openbabel import pybel`
+
+* Install packages required by SSH-aerosol
+> construction tool
+> > `conda install -c anaconda scons` # SCONs
+
+> Compilers
+> > `conda install -c conda-forge cxx-compiler` # c++
+> > > `conda install -c conda-forge openmp` # omp.h
+> > `conda install -c conda-forge gxx_impl_linux-64` # g++
+ 
+> > `conda install -c conda-forge libgfortran-ng` # gfortran
+
+> > `conda install -c conda-forge libgcc-ng` # gcc
+
+> NetCdf
+> > `conda install -c conda-forge libnetcdf` # c++
+
+> > `conda install -c conda-forge netcdf-fortran` # fortran
+
+
 
 
 ## 1.3 Installation with apt
