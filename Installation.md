@@ -43,7 +43,7 @@ Refer to it's [manual](https://cerea.enpc.fr/ssh-aerosol/user_manual.pdf) for mo
 
 > > `conda install -c conda-forge netcdf-fortran` # fortran
 
-## 4. Setup path and test SSH-aerosol.
+## 4. Setup path and test SSH-aerosol
 
 Before going to the next step, please follow steps to check if everything has been installed and be given the good paths for SSH-aerosol.
 > `export PATH:` # add to your ./~bashrc file if needed 
