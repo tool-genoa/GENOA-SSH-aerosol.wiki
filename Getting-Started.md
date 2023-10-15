@@ -24,7 +24,6 @@ After downloading GENOA, you need to install certain requirements to make it run
 
 > Compilers
 > > `conda install -c conda-forge cxx-compiler` # c++
-
 > > > `conda install -c conda-forge openmp` # omp.h
 
 > > `conda install -c conda-forge gxx_impl_linux-64` # g++
