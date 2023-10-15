@@ -7,6 +7,7 @@ After downloading GENOA, you need to install certain requirements to make it run
 * SSH-aerosol v1.3 or later: SSH-aerosol requires the installations of SCONs, blitz, netcdf-c, netcdf-fortran, g++, gfortran compilers, and etc.
 
 ## 1.2 Installation with conda (Last tested 2023/10/15)
+
 1. Build a new environment
 > `conda env list` # check all current environment
 
