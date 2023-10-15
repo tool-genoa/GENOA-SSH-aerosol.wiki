@@ -7,22 +7,24 @@ After downloading GENOA, you need to install certain requirements to make it run
 * SSH-aerosol v1.3 or later: SSH-aerosol requires the installations of SCONs, blitz, netcdf-c, netcdf-fortran, g++, gfortran compilers, and etc.
 
 ## 1.2 Installation with conda (Last tested 2023/10/15)
-* Build a new environment
+1. Build a new environment
 > `conda env list` # check all current environment
 
 > `conda create -n my_env python=3.8` # build a new conda environment named "my_env"
 
 > `conda activate my_env` # active "my_env"
 
-* Install packages required by GENOA
+2. Install packages required by **GENOA**
 > `conda install -c conda-forge openbabel` # python-openbabel
 > > please test its installation in python: `from openbabel import pybel`
 
-* Install packages required by SSH-aerosol
-> construction tool
+3. Install packages required by **SSH-aerosol**. Refer to it's [manual](https://cerea.enpc.fr/ssh-aerosol/user_manual.pdf) for more details. If you have had SSH-aerosol installed, please jump steps 3 and 4.
+> Download [SSH-aerosol](https://sshaerosol.wordpress.com/)
+
+> Construction tool: Scons
 > > `conda install -c anaconda scons` # SCONs
 
-> Compilers
+> Compilers: check if it is already installed in the system before its installation.
 > > `conda install -c conda-forge cxx-compiler` # c++
 > > > `conda install -c conda-forge openmp` # omp.h
 
@@ -32,17 +34,21 @@ After downloading GENOA, you need to install certain requirements to make it run
 
 > > `conda install -c conda-forge libgcc-ng` # gcc
 
-> NetCdf
+> NetCdf libraies
 > > `conda install -c conda-forge libnetcdf` # c++
 
 > > `conda install -c conda-forge netcdf-fortran` # fortran
 
+4. Setup path and test SSH-aerosol. Before going to the next step, please follow steps to check if everything has been installed and be given the good paths for SSH-aerosol.
+> >  # add to your ./~bashrc file if needed 
 
+> > Run a test case
+> > > ./compile # compile SSH-aerosol
 
+> > > ./ssh-aerosol INIT/ # try to run ssh-aerosol with one of the testing cases. Refer to directly contact SSH-aerosol help team if any problems showed up in this step.
 
-## 1.3 Installation with apt
 
 # 2. Run the model
-
+Let us try to run the GENOA mode with a simple test case located in the folder: examples/TOL
 ## 2.1 
  
