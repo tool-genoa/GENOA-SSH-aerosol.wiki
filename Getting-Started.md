@@ -8,7 +8,7 @@ After downloading GENOA, you need to install certain requirements to make it run
 
 ## 1.2 Installation with conda (Last tested 2023/10/15)
 * Build a new environment
-> `conda env list # check all current environment`
+> `conda env list` # check all current environment
 
 > `conda create -n my_env python=3.8` # build a new conda environment named "my_env"
 
@@ -24,7 +24,9 @@ After downloading GENOA, you need to install certain requirements to make it run
 
 > Compilers
 > > `conda install -c conda-forge cxx-compiler` # c++
+
 > > > `conda install -c conda-forge openmp` # omp.h
+
 > > `conda install -c conda-forge gxx_impl_linux-64` # g++
  
 > > `conda install -c conda-forge libgfortran-ng` # gfortran
