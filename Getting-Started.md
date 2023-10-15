@@ -6,7 +6,9 @@ After downloading GENOA, you need to install certain requirements to make it run
 * Python libraries: numpy, openbabel
 * SSH-aerosol v1.3 or later: SSH-aerosol requires the installations of SCONs, blitz, netcdf-c, netcdf-fortran, g++, gfortran compilers, and etc.
 
-## 1.2 Installation with conda (Last tested 2023/10/15)
+## 1.2 Installation with conda
+
+(Last tested 2023/10/15)
 
 ### 1. Build a new environment
 > `conda env list` # check all current environment
@@ -19,7 +21,9 @@ After downloading GENOA, you need to install certain requirements to make it run
 > `conda install -c conda-forge openbabel` # python-openbabel
 > > please test its installation in python: `from openbabel import pybel`
 
-### 3. Install packages required by **SSH-aerosol**. Refer to it's [manual](https://cerea.enpc.fr/ssh-aerosol/user_manual.pdf) for more details. If you have had SSH-aerosol installed, please jump steps 3 and 4.
+### 3. Install packages required by **SSH-aerosol**
+
+Refer to it's [manual](https://cerea.enpc.fr/ssh-aerosol/user_manual.pdf) for more details. If you have had SSH-aerosol installed, please jump steps 3 and 4.
 > Download [SSH-aerosol](https://sshaerosol.wordpress.com/)
 
 > Construction tool: Scons
@@ -40,7 +44,9 @@ After downloading GENOA, you need to install certain requirements to make it run
 
 > > `conda install -c conda-forge netcdf-fortran` # fortran
 
-### 4. Setup path and test SSH-aerosol. Before going to the next step, please follow steps to check if everything has been installed and be given the good paths for SSH-aerosol.
+### 4. Setup path and test SSH-aerosol.
+
+Before going to the next step, please follow steps to check if everything has been installed and be given the good paths for SSH-aerosol.
 > `export PATH:` # add to your ./~bashrc file if needed 
 
 > Run a test case
