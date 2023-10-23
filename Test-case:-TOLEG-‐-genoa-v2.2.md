@@ -4,6 +4,7 @@ Please note that the reduction results may vary when executed on different syste
 
 Here is the version of genoa v2.2 I used for this test case:
 `/net/libre/agartha/wangz/GENOA_Training/genoa`
+
 All reduction results can also be found in the above directory.
 
 1. **Login to any CEREA Cluster:**
