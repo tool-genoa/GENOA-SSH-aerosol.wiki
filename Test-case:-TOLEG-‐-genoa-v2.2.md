@@ -45,7 +45,7 @@ All the related configuration files and reduction results can be found at:
    - Rrinted messages: `vi ../totos/totoA`
    - Reduction information: `vi ../toSSH/CaseRdc_A`
    - Reference & reduced mechanisms: `cd ../toSSH/A_chems/`
-   - Testing results simulated under different initial conditions (refer to the configuration file): 'vi ../toSSH/A_chems/Testing_TOLA-7_all'
+   - Testing results simulated under different initial conditions (refer to the configuration file): `vi ../toSSH/A_chems/Testing_TOLA-7_all`
    - Simulated SOA concentrations: `cd ../results/A/`
 
 5. **Results Simulate by Different Clusters:**
