@@ -1,4 +1,4 @@
-This is a step-by-step guide on running the TOLEG reduction case in CEREA clusters. I've tested on agartha, kyoto, and urbino. 
+This is a step-by-step guide on running the TOLEG reduction case in CEREA clusters. I've tested on agartha, kyoto, and carthage. 
 
 **TOLEG**: This is an example reference mechanism, containing 30 reactions and 20 species (including 9 condensables). It was extracted from Victor's TOL mechanism, where the Psat of the condensables from Victor's TOL scheme was divided by 1000 to have observable SOA production in SSH-aerosol simulations.
 
