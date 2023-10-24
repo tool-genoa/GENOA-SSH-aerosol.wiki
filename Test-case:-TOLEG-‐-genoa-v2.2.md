@@ -39,7 +39,7 @@ All the related configuration files and reduction results can be found at:
      cd src/
      nohup python3 GENOA.py ../examples/TOL/config_example_TOL.ini > ../totos/totoA &
      ```
-     The first run may be time-consuming due to the copying of SSH-aerosol models to `../SSH/`.
+     Note: The initial run may be time-consuming due to the copying of SSH-aerosol models to `../SSH/`.
 
 4. **Review Reduction Results:**
    - Rrinted messages: `vi ../totos/totoA`
@@ -64,4 +64,4 @@ All the related configuration files and reduction results can be found at:
      nohup python3 GENOA.py ../examples/TOL/config_carthage.ini > ../totos/totoC &
      ```
 
-     All reductions generated condensed mechanisms (12 reactions, 9 gas-phase species, and 5 aerosols) with a testing error of 1.70% in my tests.
+     In my tests, all reductions generated a condensed mechanism (12 reactions, 9 gas-phase species, and 5 aerosols) with a testing error of 1.70%.
