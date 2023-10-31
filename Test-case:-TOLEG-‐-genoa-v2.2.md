@@ -32,6 +32,7 @@ All the related configuration files and reduction results can be found at:
 
 3. **Run a Reduction:**
    - Review the configuration file to ensure that all reduction parameters and options are set the way you want.
+   - Prepare the initial/background conditions for training and testing. Update the path in the configuration file ([input]/pathInitFiles) to point to these conditions.
    - Run a reduction:
      ```
      cd /net/libre/agartha/wangz/GENOA_Training/genoa
