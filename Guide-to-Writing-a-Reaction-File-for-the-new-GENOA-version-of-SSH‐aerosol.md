@@ -16,12 +16,12 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
 - **Comments**: Lines beginning with `%` are treated as comments and ignored. Ensure the first character of a comment line is `%`.
 - **Termination**: The keyword 'END' signals the end of the reaction list. If `END` is not present, the file will be read until the end.
-- **Reaction Format**: Each reaction must comprise at least two lines:
-  - The first line details reactants and products using the format `A + B -> C + D`. Separate species with ` + ` and distinguish reactants from products with ` -> `.
+- **Reaction Format**: Each reaction must contain at least **two** lines:
+  - The first line details **reactants** and **products** using the format `A + B -> C + D`. Separate species with ` + ` and distinguish reactants from products with ` -> `. All species need to be provided in the species list with their molar weight in g/mol.
   - The second line details the kinetic rate using the format `KINETIC [keyword] C1 C2 ... Cn`. Supported keywords include `ARR`, `TB`, `PHOT`, `PHOTOLYSIS`, `EXTRA`, and `FALLOFF`, accommodating various atmospheric chemical kinetics such as those in MCM and GECKO-A mechanisms.
 
 ### Kinetic Rate Keywords and Examples
-- `**ARR**`: Arrhenius's law
+- **ARR**: Arrhenius's law
    Use the format `KINETIC ARR C1 C2 C3` or `KINETIC ARR C1 C2 C3 C4`. C4 is the lumping ratio used in the reduction, defaults to 1 if not specified. The coefficient count (n) is 3 or 4 if a lumping ratio is provided.
 
    ```
@@ -35,17 +35,23 @@ Unlike previous versions, the species list **does not** require a fixed order of
    KINETIC ARR 5.446E-17 0.0 0.0 1.0
    ```
 
-- `**FALLOFF**`: Fall-off Reactions
+- **FALLOFF**: Fall-off Reactions
   Use the format `KINETIC FALLOFF C1 C2 ... C11`, with n=11 coefficients for GECKO-A fall-off reactions.
-```
-% 3K2000 + NO2 -> P02000 from GECKO-A
-% Fall-off reaction coefficients
-KINETIC FALLOFF 1.125E-11 -1.1 0. 3.280E-28 -6.9 0. 0.3 0.0 0.0 0.0 1.0
-```
+   ```
+   % from GECKO-A
+   3K2000 + NO2 -> P02000
+   %G3K2000 + GNO2 + FALLOFF => GP02000 1.125E-11 -1.1 0.
+   %  FALLOFF /3.280E-28 -6.9     0.    0.3    0.0    0.0    0.0 /
+   KINETIC FALLOFF 1.125E-11 -1.1 0. 3.280E-28 -6.9 0. 0.3 0.0 0.0 0.0 1.0
+   ```
 
 - **PHOT** and **PHOTOLYSIS**: Photolysis Reactions
-   - Use 'PHOT' to reference tabulation from a separate file (declared in the namelist)
-   - Use 'PHOTOLYSIS' to include the tabulation directly within the reaction list.
+   1. Use `PHOT` to reference tabulation from a separate file: `KINETIC PHOT C1 C2`. C1 is the photolysis index used to track tabulation from the file, C2 is the lumping ratio. The photolysis file  must be specified in the namelist under the `physic_gas_chemistry` section:
+```
+photolysis_file = 'genoa-test/sophie0404_julia_cmv.phot',
+```
+   Other settings regard to photolysis read from this section is not used currently. 
+   2. Use `PHOTOLYSIS` to include the tabulation directly within the reaction list: `KINEITC PHOTOLYSIS C1 C2 ... Cn+1`. n is the number of solar zenth angle. Cn+1 is the lumping ratio.
    The number of tabulation and corresponding solar zenth angles (nsza and szas) is specified as a parameter in SSH-aerosol. Please check or modify in the file: `src/include/Module/ModuleInitilisation.f90`:`szas(11) = (/0d0,1d1,2d1,3d1,4d1,5d1,6d1,7d1,7.8d1,8.6d1,9d1/)`
     
 ```
@@ -60,14 +66,16 @@ KINETIC PHOT 2 1.00
 KINETIC PHOTOLYSIS  0.931026E-02  0.921901E-02  0.890995E-02  0.837928E-02  0.760031E-02  0.652988E-02  0.510803E-02  0.329332E-02  0.174121E-02  0.511393E-03  0.163208E-03
 ```
 
-- TB: Third-Body ReactionsFor third-body reactions, use the format KINETIC TB [name] [another_keyword] C1 C2 .... Here, [name] can be "M", "O2", "H2O", "N2", "H2", "RO2", indicating the substance that acts as the third body.
+- **TB**: Third-Body Reactions
+  Use the format `KINETIC TB [name] [another_keyword] C1 C2 ...`. Here, `[name]` can be either `M`, `O2`, `H2O`, `N2`, `H2`, or `RO2`.
+  One reaction has to have two keywords if the 1st keyword is `TB`, meaning the kinetic rate computed by the second keyword is multiplied by a concentration specified by '[name]'.
 
-Examples:
+   ```
+   3K2000 -> CH3O2 + CO2
+   %G3K2000 + PERO1 => GCH3O2  + GCO2 2.000E-12  0.0   -508.
+   KINETIC TB RO2 ARR 2.000E-12 0.0 -508.
 
-mathematica
-￼Copy code
-% 3K2000 -> CH3O2 + CO2
-KINETIC TB RO2 ARR 2.000E-12 0.0 -508.
-
-% O1D -> O3P
-KINETIC TB M ARR 1.677E-11 0.0 -110.
+   O1D -> O3P
+   %GO1D + TBODY => GO3P 1.677E-11  0.0   -110.
+   KINETIC TB M ARR 1.677E-11 0.0 -110.
+   ```
