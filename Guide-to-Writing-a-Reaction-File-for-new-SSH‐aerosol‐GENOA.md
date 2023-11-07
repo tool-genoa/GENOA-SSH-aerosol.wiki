@@ -113,7 +113,7 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
 
 ### MCM Kinetic Rates in SSH-aerosol
-SSH-aerosol now fully integrates kinetic rates from the Master Chemical Mechanism [(MCM)](https://mcm.york.ac.uk/MCM/browse). The labels from `90` to `99` for the `EXTRA` kinetic rate type are preserved for MCM reactions.
+SSH-aerosol now **fully** integrates kinetic rates from the Master Chemical Mechanism [(MCM)](https://mcm.york.ac.uk/MCM/browse). The labels from `90` to `99` for the `EXTRA` kinetic rate type are preserved for MCM reactions.
 
 Updates were made on November 6, 2023, using data from the MCM version 3.3.1: `mcm_3-3-1_unix/mcm_3-3-1_fortran_complete.txt`.
 
@@ -147,7 +147,7 @@ Updates were made on November 6, 2023, using data from the MCM version 3.3.1: `m
 
 
 ### GECKO-A Kinetic Rates in SSH-aerosol
-SSH-aerosol now integrates most kinetic rates from the Generator for Explicit Chemistry and Kinetics of Organics in the Atmosphere [(GECKO-A)](https://geckoa.lisa.u-pec.fr) box model. 
+SSH-aerosol now integrates **most** kinetic rates from the Generator for Explicit Chemistry and Kinetics of Organics in the Atmosphere [(GECKO-A)](https://geckoa.lisa.u-pec.fr) box model. 
 
 - Photolysis Reactions
 
@@ -159,12 +159,13 @@ SSH-aerosol now integrates most kinetic rates from the Generator for Explicit Ch
 
 - EXTRA Reactions
 
-  The labels for EXTRA reactions in SSH-aerosol have been aligned with those used in GECKO-A:
+  SSH-aerosol has adopted the **same** labels for EXTRA reactions as those used in GECKO-A:
   - `100`: For third-order reactions such as `O + O2 + M -> O3`.
   - `500`: Reaction with water vapor. 
   - `501`: Reaction specific to `HO2 + HO2 -> H2O2`.
   - `502`: Reaction with water dimer.
   - `550`: `OH + HNO3` reaction.
+  - Other GECKO-A EXTRA labels will be implemented as needed.
 
 - Isomerization Reactions
 
