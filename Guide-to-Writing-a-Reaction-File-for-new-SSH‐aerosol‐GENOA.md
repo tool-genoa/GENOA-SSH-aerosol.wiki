@@ -17,7 +17,7 @@ Unlike previous versions, the species list **does not** require a fixed order of
 - **Comments**: Lines beginning with `%` are treated as comments and ignored. Ensure the first character of a comment line is `%`.
 - **Termination**: The keyword 'END' signals the end of the reaction list. If `END` is not present, the file will be read until the end.
 - **Reaction Syntax**: Each reaction requires a minimum of **two** lines:
-  - The **first** line details **reactants** and **products** using the format `A + B -> C + D`. Separate species with `  +  ` and distinguish reactants from products with `  ->  ` (Ensure there is a space before and after the `+` and `->` signs for clarity). All species must be defined in the species list with their molar weights (g/mol).
+  - The **first** line details **reactants** and **products** using the format `A + B -> C + D`. Separate species with `  +  ` and distinguish reactants from products with `  ->  ` (Ensure there is a **space** before and after the `+` and `->` signs for clarity). All species must be defined in the species list with their molar weights (g/mol).
   - The **second** line details the kinetic rate using the format `KINETIC [keyword] C1 C2 ... Cn`. Supported keywords include `ARR`, `TB`, `PHOT`, `PHOTOLYSIS`, `EXTRA`, and `FALLOFF`, accommodating various atmospheric chemical kinetics such as those in MCM and GECKO-A mechanisms.
 
 ### Kinetic Rate Keywords and Examples
@@ -160,11 +160,11 @@ SSH-aerosol now integrates **most** kinetic rates from the Generator for Explici
 - EXTRA Reactions
 
   SSH-aerosol has adopted the **same** labels for EXTRA reactions as those used in GECKO-A. `n` ( = 3 ~ 9) for `Cn` is eqal to `n_Arrhenius + n_parameters`.
-  - `KINEITC EXTRA 100 C1 C2 C3 ratio`: For third-order reactions such as `O + O2 + M -> O3`.
-  - `KINEITC EXTRA 500 C1 C2 C3 ratio`: Reaction with water vapor. 
-  - `KINEITC EXTRA 501 C1 C2 ... C6 ratio`: Reaction specific to `HO2 + HO2 -> H2O2`.
-  - `KINEITC EXTRA 502 C1 C2 C3 ratio`: Reaction with water dimer.
-  - `KINEITC EXTRA 550 C1 C2 ... C9 ratio`: `OH + HNO3` reaction.
+  - `KINEITC EXTRA 100 C1 C2 C3 C4(optional)`: For third-order reactions such as `O + O2 + M -> O3`.
+  - `KINEITC EXTRA 500 C1 C2 C3 C4(optional)`: Reaction with water vapor. 
+  - `KINEITC EXTRA 501 C1 C2 ... C6 C7(optional)`: Reaction specific to `HO2 + HO2 -> H2O2`.
+  - `KINEITC EXTRA 502 C1 C2 C3 C4(optional)`: Reaction with water dimer.
+  - `KINEITC EXTRA 550 C1 C2 ... C9 C10(optional)`: `OH + HNO3` reaction.
   - Other GECKO-A EXTRA labels will be implemented as needed.
 
 - Isomerization Reactions
