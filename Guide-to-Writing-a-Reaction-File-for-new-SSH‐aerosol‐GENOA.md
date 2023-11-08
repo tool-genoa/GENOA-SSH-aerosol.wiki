@@ -39,7 +39,7 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
 - **FALLOFF**: Fall-off Reactions
 
-  Use the format `KINETIC FALLOFF C1 C2 ... C11`, with n=11 coefficients for GECKO-A fall-off reactions.
+  Use the format `KINETIC FALLOFF C1 C2 ... C11` for GECKO-A fall-off reactions.
 
    Examples:
    ```
@@ -52,14 +52,14 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
 - **PHOT** and **PHOTOLYSIS**: Photolysis Reactions
 
-   1. Use `PHOT` to reference tabulation from a separate file: `KINETIC PHOT C1 C2`. C1 is the photolysis label, which correlates to the tabulation in the specified file, and C2 is the lumping ratio. The photolysis file  must be specified in the namelist under the `physic_gas_chemistry` section:
+   1. Use `PHOT` to reference tabulation from a separate file: `KINETIC PHOT C1 C2`. C1 is the photolysis label, which correlates to the tabulation in the specified file, and C2 is the lumping ratio (**Not optional!**). The photolysis file must be specified in the namelist under the `physic_gas_chemistry` section:
    ```
    photolysis_file = 'genoa-test/sophie0404_julia_cmv.phot',
    ```
    Please note that other photolysis-related settings in this section are **not** currently used, except for cloud attenuation `attenuation`.
 
    
-   2. Use `PHOTOLYSIS` to include the tabulation directly within the reaction list: `KINEITC PHOTOLYSIS C1 C2 ... Cn+1`. `n` is the number of solar zenth angle and `Cn+1` is the lumping ratio.
+   2. Use `PHOTOLYSIS` to include the tabulation directly within the reaction list: `KINEITC PHOTOLYSIS C1 C2 ... Cn Cn+1(optional)`. `n` is the number of solar zenth angle and `Cn+1` is the optional lumping ratio.
 
     The count of tabulations `nsza` and the corresponding list of solar zenith angles `szas` have been defined as parameters within SSH-aerosol. These can be checked and modified in `src/include/Module/ModuleInitilisation.f90` if necessary:
     ```
@@ -84,10 +84,10 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
 - **EXTRA**: Specific Reactions
 
-  Use the format `KINETIC EXTRA C1 C2 ...`. The `EXTRA` category contains a variety of specific kinetic rates as used in the MCM, GECKO-A, CB05, RACM2, and other mechanisms.
+  Use the format `KINETIC EXTRA C1 C2 ... Cn`. The `EXTRA` category contains a variety of specific kinetic rates as used in the MCM, GECKO-A, CB05, RACM2, and other mechanisms.
 
   `C1` is the initial EXTRA label and can signify:
-   - Numbers `100`, `200`, `500`, `501`, `502`, and `550` rcorrespond to GECKO-A kinetic rates, to be explained further.
+   - Numbers `100`, `200`, `500`, `501`, `502`, and `550` correspond to GECKO-A kinetic rates, to be explained further.
    - Numbers between `90` and `99` correspond to MCM kinetic rates, to be explained further.
    - Number `10` correspond to kinetic types previously used in SSH-aerosol. A second label `C2` is necessary for specifying the kinetic rate further.
 
@@ -151,7 +151,7 @@ SSH-aerosol now integrates **most** kinetic rates from the Generator for Explici
 
 - Photolysis Reactions
 
-  Use the format `KINEITC PHOT C1 C2 C3(optional)` to read tabulated photolysis from a separate file. Note that SSH-aerosol's current photolysis interpolation may not fully align with the GECKO-A box model.
+  Use the format `KINEITC PHOT C1 C2` to read tabulated photolysis from a separate file. Note that SSH-aerosol's current photolysis interpolation may not fully align with the GECKO-A box model.
 
 - Fall-off Reactions
 
@@ -159,14 +159,14 @@ SSH-aerosol now integrates **most** kinetic rates from the Generator for Explici
 
 - EXTRA Reactions
 
-  SSH-aerosol has adopted the **same** labels for EXTRA reactions as those used in GECKO-A:
-  - `100`: For third-order reactions such as `O + O2 + M -> O3`.
-  - `500`: Reaction with water vapor. 
-  - `501`: Reaction specific to `HO2 + HO2 -> H2O2`.
-  - `502`: Reaction with water dimer.
-  - `550`: `OH + HNO3` reaction.
+  SSH-aerosol has adopted the **same** labels for EXTRA reactions as those used in GECKO-A. `n` ( = 3 ~ 9) for `Cn` is eqal to `n_Arrhenius + n_parameters`.
+  - `KINEITC EXTRA 100 C1 C2 C3 ratio`: For third-order reactions such as `O + O2 + M -> O3`.
+  - `KINEITC EXTRA 500 C1 C2 C3 ratio`: Reaction with water vapor. 
+  - `KINEITC EXTRA 501 C1 C2 ... C6 ratio`: Reaction specific to `HO2 + HO2 -> H2O2`.
+  - `KINEITC EXTRA 502 C1 C2 C3 ratio`: Reaction with water dimer.
+  - `KINEITC EXTRA 550 C1 C2 ... C9 ratio`: `OH + HNO3` reaction.
   - Other GECKO-A EXTRA labels will be implemented as needed.
 
 - Isomerization Reactions
 
-  Use the format `KINEITC EXTRA 200 C1 C2 C3 C4 C5 C6(optional)`. 
+  Use the format `KINEITC EXTRA 200 C1 C2 ... C8 C9(optional)`. 
