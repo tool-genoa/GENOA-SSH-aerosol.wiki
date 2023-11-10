@@ -118,7 +118,7 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
   Use the format `KINETIC TB [name] [another_keyword] C1 C2 ...`. The `[name]` should be either `M`, `O2`, `H2O`, `N2`, or `H2`.
 
-  If the first keyword in a reaction is `TB`, the reaction **must include a second keyword**. Its kinetic rate, as determined by this second keyword, will be adjusted by the concentration specified by `[name]`.
+  If the first keyword in a reaction is **TB** or **RO2**, the reaction **must include a second keyword**. Its kinetic rate, as determined by this second keyword, will be adjusted by the concentration specified by `[name]`.
 
    Examples:
    ```
