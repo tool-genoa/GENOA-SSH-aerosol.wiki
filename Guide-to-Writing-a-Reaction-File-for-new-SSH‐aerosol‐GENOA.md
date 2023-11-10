@@ -107,6 +107,13 @@ Unlike previous versions, the species list **does not** require a fixed order of
   ```
   Ensure that the gas-phase species list contains species named `RO2pool[iRO2]` to have RO2 group concentrations in outputs.
 
+  Examples:
+  ```
+   3K2000 -> CH3O2 + CO2
+   %G3K2000 + PERO1 => GCH3O2  + GCO2 2.000E-12  0.0   -508.
+   KINETIC RO2 2 ARR 2.000E-12 0.0 -508.
+  ```
+
 - **TB**: Third-Body Reactions
 
   Use the format `KINETIC TB [name] [another_keyword] C1 C2 ...`. The `[name]` should be either `M`, `O2`, `H2O`, `N2`, or `H2`.
@@ -115,10 +122,6 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
    Examples:
    ```
-   3K2000 -> CH3O2 + CO2
-   %G3K2000 + PERO1 => GCH3O2  + GCO2 2.000E-12  0.0   -508.
-   KINETIC TB RO2 ARR 2.000E-12 0.0 -508.
-
    O1D -> O3P
    %GO1D + TBODY => GO3P 1.677E-11  0.0   -110.
    KINETIC TB M ARR 1.677E-11 0.0 -110.
