@@ -93,10 +93,23 @@ Unlike previous versions, the species list **does not** require a fixed order of
 
    Additionally, users have the option to define their own kinetic rate types within the `src/include/MODule/ModuleChemkineitc.f90` file and implement them using the respective label. It is important to ensure that any new label introduced does not duplicate those already in use.
 
+- **RO2**: RO2-RO2 Reactions
 
-- **TB**: Third-Body or RO2-RO2 Reactions
+  Use the format `KINETIC RO2 [iRO2] [another_keyword] C1 C2 ...`. The `iRO2` is the RO2 pool label (a integer from `1` to `nRO2_group`). If there is only one RO2 pool, `[iRO2] `should be 1. If there are **multiple** RO2 pools (e.g., in GECKO-A with 9 RO2 pools), `[iRO2]` can range from 1 to 9.
 
-  Use the format `KINETIC TB [name] [another_keyword] C1 C2 ...`. The `[name]` should be either `M`, `O2`, `H2O`, `N2`, `H2`, or `RO2`.
+  When simulations account for RO2-RO2 reactions (`tag_RO2` = 1 with only generated RO2 concentrations or `tag_RO2` = 3 with both background and generated RO2 concentrations), a RO2 species list **must** be provided. This list should include the names of RO2 species and their respective RO2 pool labels. For example:
+
+  ```
+  ...
+  CH3O2 1
+  CH3CH2O2 2
+  ...
+  ```
+  Ensure that the gas-phase species list contains species named `RO2pool[iRO2]` to have RO2 group concentrations in outputs.
+
+- **TB**: Third-Body Reactions
+
+  Use the format `KINETIC TB [name] [another_keyword] C1 C2 ...`. The `[name]` should be either `M`, `O2`, `H2O`, `N2`, or `H2`.
 
   If the first keyword in a reaction is `TB`, the reaction **must include a second keyword**. Its kinetic rate, as determined by this second keyword, will be adjusted by the concentration specified by `[name]`.
 
